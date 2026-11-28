@@ -29,6 +29,7 @@ on:
       - 'quality_gameplay/gq8_rc85_rc86_real68_nonloss_20261120/**'
       - 'quality_gameplay/gq470_art_pr_provenance_20261121/**'
       - 'quality_gameplay/gq470_union22_real69_20261122/**'
+      - 'quality_gameplay/gq1067_neutral_knight_20261129/**'
       - 'tests/test_gq470_union22_real69_20261122.py'
       - 'tests/test_gq470_real69_event_provenance_20261121.py'
       - '.github/workflows/gq8-real63-source-composite.yml'
@@ -70,6 +71,7 @@ on:
       - 'quality_gameplay/gq8_rc85_rc86_real68_nonloss_20261120/**'
       - 'quality_gameplay/gq470_art_pr_provenance_20261121/**'
       - 'quality_gameplay/gq470_union22_real69_20261122/**'
+      - 'quality_gameplay/gq1067_neutral_knight_20261129/**'
       - 'tests/test_gq470_union22_real69_20261122.py'
       - 'tests/test_gq470_real69_event_provenance_20261121.py'
       - '.github/workflows/gq8-real63-source-composite.yml'
@@ -1772,6 +1774,48 @@ jobs:
             --root artifacts/real69_union22 --base artifacts/real69 \
             --prior-reports artifacts/real69/delivery --native-results artifacts/real69_union22_native \
             --head "$GITHUB_SHA"
+      - name: "OWNER P0 #1072: exact Studio-tried neutral knight presentation, final 69 source and rollback"
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! python3 -c "import ctypes; ctypes.CDLL('liblua5.4.so.0')"; then
+            sudo apt-get update -qq
+            sudo apt-get install -y liblua5.4-0
+          fi
+          python3 -B quality_gameplay/gq1067_neutral_knight_20261129/apply_to_delivery.py \
+            --delivery artifacts/real69_union22/delivery \
+            --output artifacts/real69_union22_neutral_knight/delivery \
+            --luau /tmp/gq863-luau/luau-compile \
+            --rojo /tmp/gq863-rojo \
+            --head "$GITHUB_SHA"
+          python3 - <<'PY'
+          import ctypes, hashlib, json, os
+          from pathlib import Path
+          live=Path('artifacts/real69_union22/delivery')
+          stage=Path('artifacts/real69_union22_neutral_knight/delivery')
+          lock=json.loads((stage/'NEUTRAL_KNIGHT_FINAL_SOURCE_LOCK.json').read_text())
+          receipt=json.loads((stage/'REAL69_LEGACY_INTAKE_RECEIPT.json').read_text())
+          place=(stage/'EGGRUMBLE_REAL69_PRIVATE.rbxlx').read_bytes()
+          assert lock['head']==receipt['build_head']==os.environ['GITHUB_SHA']
+          assert lock['source_count']==len(lock['sources'])==69
+          assert lock['previous_68_byte_identical'] and lock['luau_compiled']==69
+          assert lock['rojo_place_byte_exact'] and lock['mock_pc_touch']=='PASS'
+          assert lock['final_place']['sha256']==receipt['private_place_sha256']==hashlib.sha256(place).hexdigest()=='27523d9b76947bad1e6a9fc7eee793e0e7b009d56492caf8b0cb5daafc021658'
+          assert len(place)==1612133 and len(list(stage.glob('*.rbxlx')))==1
+          assert (stage/'OFF69_NEUTRAL_KNIGHT_ROLLBACK.zip').is_file()
+          assert (stage/'NEUTRAL_KNIGHT_FINAL_DELIVERY_MANIFEST.json').is_file()
+          # Exact existing artifact upload path is retained. Exchange only after
+          # all existing baseline tests and the new source/delivery gates pass.
+          libc=ctypes.CDLL(None,use_errno=True)
+          libc.renameat2.argtypes=[ctypes.c_int,ctypes.c_char_p,ctypes.c_int,ctypes.c_char_p,ctypes.c_uint]
+          libc.renameat2.restype=ctypes.c_int
+          if libc.renameat2(-100,bytes(live),-100,bytes(stage),2)!=0:
+              err=ctypes.get_errno()
+              raise OSError(err,os.strerror(err),'neutral knight atomic delivery exchange')
+          assert hashlib.sha256((live/'EGGRUMBLE_REAL69_PRIVATE.rbxlx').read_bytes()).hexdigest()==lock['final_place']['sha256']
+          assert hashlib.sha256((stage/'EGGRUMBLE_REAL69_PRIVATE.rbxlx').read_bytes()).hexdigest()==lock['parent_place']['sha256']
+          print('NEUTRAL_KNIGHT_EXACT_FINAL_DELIVERY_PASS')
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ github.ref == 'refs/heads/rc/p0d-s1-kids-rc01' && 'P0D-EGGRUMBLE-V3-REAL69-CANONICAL-PRIVATE-STUDIO' || 'GQ8-REAL69-RC85-FIRST90-PRIVATE-NOT-OFFICIAL' }}
