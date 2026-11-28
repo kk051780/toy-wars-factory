@@ -78,7 +78,7 @@ with ZipFile(zipfile) as oldzip:
     with ZipFile(artifact,'w',ZIP_DEFLATED,compresslevel=7) as pack:
         pack.write(out,out.name)
         for f in selected:pack.write(root/source_root/f,source_root+f)
-        pack.write(root/'gq1067_visual_patch.py','gq1067_visual_patch.py')
+        pack.write(root/'patch_visual.py','patch_visual.py')
         pack.write(root.parent/'EGGRUMBLE_GQ1067_CANDIDATE_EVIDENCE.json','EVIDENCE.json')
     print(json.dumps(evidence,ensure_ascii=False,indent=2))
     print('PLACE',out,out.stat().st_size,'B','ZIP',artifact,artifact.stat().st_size,'B')
