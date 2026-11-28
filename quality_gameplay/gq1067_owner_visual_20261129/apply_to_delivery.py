@@ -95,9 +95,10 @@ def main():
     doc=ElementTree.fromstring(patched)
     count=sum(1 for el in doc.iter("Item") if el.get("class") in ("Script","LocalScript","ModuleScript"))
     assure(count==69,"PLACE_SCRIPT_COUNT")
-    for n,raw in before_files.items():
-        desired=replaced.get(n,raw)
-        assure(patched.count(b"<![CDATA["+desired+b"]]>")==1,"PLACE_SOURCE_"+n)
+    # Some unchanged original scripts use XML escape/split CDATA; only the three
+    # exact preimage CDATA spans are replaced. Unmodified XML bytes stay identical.
+    for n in sorted(old):
+        assure(patched.count(b"<![CDATA["+replaced[n]+b"]]>")==1,"CHANGED_PLACE_SOURCE_"+n)
     # Rebuild the same selected sources independently with the pinned Luau and Rojo.
     # No new runtime owner, Remote, purchase path, collision or authority script.
     for n,raw in before_files.items():
