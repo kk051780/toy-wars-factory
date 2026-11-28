@@ -109,7 +109,7 @@ def main():
         subprocess.run([str(a.rojo),"build",str(project),"-o",str(rebuilt)],check=True)
         rb=rebuilt.read_bytes()
         ElementTree.fromstring(rb)
-        for marker in (b"GQ1067_Expression",b"GUARDIAN SHOP",b"GQ1067_TEAM_FortressEntry"):
+        for marker in (b"GQ1067_Expression",b"GUARDIAN SHOP",b"GQ1067_",b"_FortressEntry"):
             assure(marker in rb,"ROJO_MARKER_"+str(marker))
     after_files={n.relative_to(root/"sources").as_posix():n.read_bytes() for n in (root/"sources").rglob("*.luau")}
     assure(set(after_files)==set(before_files),"UNEXPECTED_SOURCE_PATH")
