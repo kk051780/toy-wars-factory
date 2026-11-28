@@ -1772,6 +1772,33 @@ jobs:
             --root artifacts/real69_union22 --base artifacts/real69 \
             --prior-reports artifacts/real69/delivery --native-results artifacts/real69_union22_native \
             --head "$GITHUB_SHA"
+      - name: "OWNER P0 GQ1067: adopt real three-source neutral, SHOP and castle visuals AFTER all existing 48 union gates"
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B quality_gameplay/gq1067_owner_visual_20261129/apply_to_delivery.py \
+            --delivery artifacts/real69_union22/delivery \
+            --patch quality_gameplay/gq1067_owner_visual_20261129/patch_visual.py \
+            --luau /tmp/gq863-luau/luau-compile \
+            --rojo /tmp/gq863-rojo \
+            --head "$GITHUB_SHA"
+          python3 - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          d=Path('artifacts/real69_union22/delivery')
+          lock=json.loads((d/'GQ1067_FINAL_SOURCE_LOCK.json').read_text())
+          receipt=json.loads((d/'REAL69_LEGACY_INTAKE_RECEIPT.json').read_text())
+          place=(d/'EGGRUMBLE_REAL69_PRIVATE.rbxlx').read_bytes()
+          assert lock['head']==os.environ['GITHUB_SHA']
+          assert lock['source_count']==69 and len(lock['changed_sources'])==3
+          assert lock['other_66_byte_identical']
+          assert len(receipt['source_hashes'])==69
+          assert receipt['private_place_sha256']==hashlib.sha256(place).hexdigest()
+          assert lock['final_place']['sha256']==receipt['private_place_sha256']
+          assert (d/'OFF69_GQ1067_VISUAL_ROLLBACK.zip').exists()
+          assert len(list(d.glob('*.rbxlx')))==1
+          print('GQ1067_OWNER_P0_FINAL_DELIVERY_69_REAL_SOURCE_GENUINE_STUDIO_PLACE_PASS')
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ github.ref == 'refs/heads/rc/p0d-s1-kids-rc01' && 'P0D-EGGRUMBLE-V3-REAL69-CANONICAL-PRIVATE-STUDIO' || 'GQ8-REAL69-RC85-FIRST90-PRIVATE-NOT-OFFICIAL' }}
