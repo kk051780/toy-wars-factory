@@ -1,0 +1,134 @@
+name: GQ1067 owner Studio visual exact-source candidate QA
+on:
+  push:
+    branches:
+      - art/gq1067-owner-studio-visual-20261129
+    paths:
+      - quality_gameplay/gq1067_owner_visual_20261129/**
+      - .github/workflows/gq1067-owner-visual-native.yml
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  exact-visual-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      FORMAL_BRANCH: rc/p0d-s1-kids-rc01
+      FORMAL_HEAD: d72e324fc5b92f942367c12444e8a279e974754a
+      ARTIFACT_ID: "15253183390"
+      ARTIFACT_SHA256: d5c8bafa52eaf68f3cf22cd687268c9ce462b4d88d2ca07d0cf2369ffd967710
+      SCRIPT: quality_gameplay/gq1067_owner_visual_20261129
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify formal source artifact provenance and retrieve exact ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID" > /tmp/gq1067-artifact.json
+          python3 - <<'PY'
+          import json,os
+          a=json.load(open('/tmp/gq1067-artifact.json'))
+          assert a['id']==int(os.environ['ARTIFACT_ID'])
+          assert a['size_in_bytes']==76840418
+          assert a['digest']=='sha256:'+os.environ['ARTIFACT_SHA256']
+          assert a['workflow_run']['head_sha']==os.environ['FORMAL_HEAD']
+          assert a['workflow_run']['head_branch']==os.environ['FORMAL_BRANCH']
+          assert not a['expired']
+          print('GQ1067_EXACT_FORMAL_ARTIFACT_METADATA_PASS')
+          PY
+          gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > /tmp/gq1067-exact.zip
+          printf '%s  %s\n' "$ARTIFACT_SHA256" /tmp/gq1067-exact.zip | sha256sum -c
+      - name: Extract exact 69 sources and pinned real private Studio Place
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import shutil,os
+          folder=Path(os.environ['SCRIPT'])
+          target=folder.parent/'EGGRUMBLE_REAL69_RC_20261128.zip'
+          shutil.copyfile('/tmp/gq1067-exact.zip', target)
+          with ZipFile(target) as z:
+            files=[n for n in z.namelist() if n.startswith('sources/') and n.endswith('.luau')]
+            assert len(files)==69,(len(files), files[:8])
+            assert 'EGGRUMBLE_REAL69_PRIVATE.rbxlx' in z.namelist()
+            assert 'EGGRUMBLE_REAL69.project.json' in z.namelist()
+            for n in files+['EGGRUMBLE_REAL69.project.json']:
+              p=folder/n
+              p.parent.mkdir(parents=True,exist_ok=True)
+              p.write_bytes(z.read(n))
+            assert len(z.read('EGGRUMBLE_REAL69_PRIVATE.rbxlx'))==1592972
+          print('GQ1067_REAL69_SOURCE_EXACT_69_PASS')
+          PY
+      - name: Patch live Luau owners and rebuild candidate private Roblox Place
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B "$SCRIPT/patch_visual.py"
+          python3 -B "$SCRIPT/build_visual_candidate.py"
+          python3 -B "$SCRIPT/verify_gq1067.py"
+      - name: Pin exact official Luau compiler
+        uses: actions/checkout@v4
+        with:
+          repository: luau-lang/luau
+          ref: f46d879e28302a430029304f7f6a162aed66f103
+          path: _pinned_luau
+          persist-credentials: false
+      - name: Native syntax compile all 69 real candidate scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C _pinned_luau rev-parse HEAD)" = f46d879e28302a430029304f7f6a162aed66f103
+          cmake -S _pinned_luau -B /tmp/gq1067-luau -G Ninja -DCMAKE_BUILD_TYPE=Release -DLUAU_BUILD_TESTS=OFF -DLUAU_BUILD_CLI=ON
+          cmake --build /tmp/gq1067-luau --target Luau.Compile.CLI --parallel 4
+          python3 - <<'PY'
+          from pathlib import Path
+          import os,subprocess
+          roots=sorted((Path(os.environ['SCRIPT'])/'sources').rglob('*.luau'))
+          assert len(roots)==69,len(roots)
+          for p in roots:
+            subprocess.run(['/tmp/gq1067-luau/luau-compile','--text',str(p)],stdout=subprocess.DEVNULL,check=True)
+          print('GQ1067_REAL69_NATIVE_COMPILE_ALL_69_PASS')
+          PY
+      - name: Build candidate with SHA-pinned Rojo 7.7.1 and check actual route/source
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://github.com/rojo-rbx/rojo/releases/download/v7.7.1/rojo-7.7.1-linux-x86_64.zip -o /tmp/gq1067-rojo.zip
+          printf '%s  %s\n' 00feb4fa0829a1dd72b49df2639da519a352bfe13cadcd83969e2ba2bb5693c4 /tmp/gq1067-rojo.zip | sha256sum -c
+          python3 - <<'PY'
+          import zipfile,os,stat
+          with zipfile.ZipFile('/tmp/gq1067-rojo.zip') as z:
+            names=[n for n in z.namelist() if n.split('/')[-1]=='rojo']
+            assert len(names)==1,names
+            with open('/tmp/gq1067-rojo','wb') as f:f.write(z.read(names[0]))
+          os.chmod('/tmp/gq1067-rojo',0o755)
+          PY
+          /tmp/gq1067-rojo build "$SCRIPT/EGGRUMBLE_REAL69.project.json" -o /tmp/GQ1067_ROJO_CANDIDATE.rbxlx
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET,os
+          p=Path('/tmp/GQ1067_ROJO_CANDIDATE.rbxlx')
+          raw=p.read_bytes()
+          ET.fromstring(raw)
+          for marker in (b'GQ1067_Expression',b'GUARDIAN SHOP',b'GQ1067_'):
+            assert marker in raw,marker
+          print('GQ1067_ROJO_CANDIDATE_PRIVATE_SOURCE_PASS',len(raw))
+          PY
+      - name: Upload real candidate ZIP and playable private Studio Place
+        uses: actions/upload-artifact@v4
+        with:
+          name: GQ1067-OWNER-PRIVATE-REAL69-VISUAL-CANDIDATE-NOT-FORMAL-RC
+          path: |
+            quality_gameplay/EGGRUMBLE_GQ1067_VISUAL_RC69_CANDIDATE.rbxlx
+            quality_gameplay/EGGRUMBLE_GQ1067_CANDIDATE_EVIDENCE.json
+            quality_gameplay/EGGRUMBLE_GQ1067_VISUAL_CANDIDATE_SOURCE_AND_PLACE.zip
+          retention-days: 14
+          if-no-files-found: error
