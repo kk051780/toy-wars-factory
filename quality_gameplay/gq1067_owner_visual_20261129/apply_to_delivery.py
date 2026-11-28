@@ -6,7 +6,7 @@ other Roblox XML or silently changes the baseline union22 profile lock.
 Fail closed if the real formal baseline moves; B must rebase and revalidate.
 """
 from __future__ import annotations
-import argparse, hashlib, io, json, subprocess, tempfile, zipfile
+import argparse, hashlib, io, json, os, shutil, subprocess, tempfile, zipfile
 from pathlib import Path
 from xml.etree import ElementTree
 
@@ -43,13 +43,22 @@ def source_route(project:dict)->dict[str,str]:
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--delivery",type=Path,required=True)
+    p.add_argument("--output",type=Path,required=True)
     p.add_argument("--patch",type=Path,default=Path(__file__).with_name("patch_visual.py"))
     p.add_argument("--luau",type=Path,required=True)
     p.add_argument("--rojo",type=Path,required=True)
     p.add_argument("--head",type=str,required=True)
     a=p.parse_args()
-    root=a.delivery.resolve()
-    assure(root.is_dir(),"DELIVERY_MISSING")
+    input_root=a.delivery.resolve()
+    output_root=a.output.resolve()
+    assure(input_root.is_dir(),"DELIVERY_MISSING")
+    assure(not output_root.exists() and output_root!=input_root,"OUTPUT_ALREADY_EXISTS")
+    assure(a.luau.resolve().is_file() and a.rojo.resolve().is_file(),"PINNED_NATIVE_BINARY_MISSING")
+    output_root.parent.mkdir(parents=True,exist_ok=True)
+    # Modify a private copy. Input is never touched; only a completely validated
+    # directory is atomically renamed into the final artifact location.
+    root=Path(tempfile.mkdtemp(prefix=".gq1067-staged-",dir=output_root.parent))
+    shutil.copytree(input_root,root,dirs_exist_ok=True)
     assure(len(a.head)==40 and all(c in "0123456789abcdef" for c in a.head),"HEAD_SHA")
     place=root/"EGGRUMBLE_REAL69_PRIVATE.rbxlx"
     project=root/"EGGRUMBLE_REAL69.project.json"
@@ -64,7 +73,8 @@ def main():
     old={n:before_files[n] for n in BASE_SOURCE_SHA}
     for n,expected in BASE_SOURCE_SHA.items():
         assure(sha(old[n])==expected,"PREIMAGE_"+n)
-    r=json.loads(receipt.read_text(encoding="utf8"))
+    original_receipt_bytes=receipt.read_bytes()
+    r=json.loads(original_receipt_bytes.decode("utf8"))
     assure(len(r["source_hashes"])==69 and r["build_head"]==a.head,"RECEIPT_HEAD")
     for route,n in routes.items():
         src=n.removeprefix("sources/")
@@ -123,6 +133,11 @@ def main():
         z.writestr("EGGRUMBLE_REAL69_PRIVATE.rbxlx",original_place)
         for n,raw in sorted(old.items()):
             z.writestr("sources/"+n,raw)
+        z.writestr("REAL69_LEGACY_INTAKE_RECEIPT.json",original_receipt_bytes)
+        z.writestr("RESTORE_ORDER_GQ1067.txt",
+            "1. Extract original 3 sources, Place and intake receipt over post-overlay delivery.\n"
+            "2. Delete GQ1067_FINAL_SOURCE_LOCK.json and GQ1067_FINAL_DELIVERY_MANIFEST.json.\n"
+            "3. Validate original UNION22 parent profile lock unchanged.\n")
     # Verify inverse without modifying the selected result.
     with zipfile.ZipFile(archive) as z:
         reverse=patched
@@ -130,6 +145,7 @@ def main():
             assure(z.read("sources/"+n)==old[n],"INVERSE_SOURCE_"+n)
             reverse=reverse.replace(b"<![CDATA["+replaced[n]+b"]]>",b"<![CDATA["+old[n]+b"]]>",1)
         assure(reverse==z.read("EGGRUMBLE_REAL69_PRIVATE.rbxlx")==original_place,"INVERSE_PLACE_EXACT")
+        assure(z.read("REAL69_LEGACY_INTAKE_RECEIPT.json")==original_receipt_bytes,"INVERSE_RECEIPT")
     # Persist a current 69-source lock while retaining original legacy boundary records.
     lock={"schema":"GQ1067_FINAL_69_SOURCE_DELTA_LOCK_V1",
           "issue":1067,"head":a.head,"base_place":{"sha256":sha(original_place),"bytes":len(original_place)},
@@ -153,7 +169,18 @@ def main():
       "studio":"NOT_TESTED","owner_accepted":False}
     place.write_bytes(patched)
     receipt.write_text(json.dumps(r,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf8")
-    assure(sha(place.read_bytes())==FINAL_PLACE_SHA,"READBACK")
+    manifest={"schema":"GQ1067_FINAL_DELIVERY_MANIFEST_V1","head":a.head,
+       "union22_baseline_manifest_sha256":sha((root/"UNION22_DELIVERY_MANIFEST.json").read_bytes()),
+       "union22_profile_lock_is_baseline_only":True,
+       "final_source_lock_sha256":sha((root/"GQ1067_FINAL_SOURCE_LOCK.json").read_bytes()),
+       "final_place_sha256":sha(patched),"final_place_bytes":len(patched),
+       "changed_from_union22":3,"unchanged_from_union22":66,
+       "rollback_zip_sha256":sha(archive.read_bytes()),
+       "gameplay_studio":"NOT_TESTED","owner_accepted":False}
+    (root/"GQ1067_FINAL_DELIVERY_MANIFEST.json").write_text(json.dumps(manifest,ensure_ascii=False,sort_keys=True,indent=2)+"\n")
+    assure(sha(place.read_bytes())==FINAL_PLACE_SHA,"STAGED_READBACK")
+    os.rename(root,output_root)
+    assure(sha((output_root/"EGGRUMBLE_REAL69_PRIVATE.rbxlx").read_bytes())==FINAL_PLACE_SHA,"FINAL_PUBLISHED_READBACK")
     print("GQ1067_REAL69_FORMAL_DELIVERY_3_SOURCE_ALL69_NATIVE_ROJO_INVERSE_PASS",
           a.head,len(patched),sha(patched))
 
