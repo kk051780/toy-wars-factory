@@ -91,7 +91,6 @@ def main():
         replaced={n:(staged/n).read_bytes() for n in old}
     finally:
         # Never leave generated temporary source files in the checkout.
-        import shutil
         if staged.exists():shutil.rmtree(staged)
     for n,expected in EXPECTED_NEW_SOURCE_SHA.items():
         assure(sha(replaced[n])==expected,"NEW_BLOB_"+n)

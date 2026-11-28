@@ -158,7 +158,7 @@ jobs:
           assert hashlib.sha256(old).hexdigest()=='b683831faaef4eff3b93d147abd8af21d5d98da84c62560d8dc6394d8ddd6bd8'
           print('GQ1067_FULL_PRODUCTION_ADMISSION_SIMULATION_AND_ROLLBACK_PASS')
           PY
-          cp /tmp/gq1067-production-delivery/GQ1067_FINAL_SOURCE_LOCK.json quality_gameplay/GQ1067_FINAL_SOURCE_LOCK_TEST_EVIDENCE.json
+          cp /tmp/gq1067-production-final/GQ1067_FINAL_SOURCE_LOCK.json quality_gameplay/GQ1067_FINAL_SOURCE_LOCK_TEST_EVIDENCE.json
       - name: Upload real candidate ZIP and playable private Studio Place
         uses: actions/upload-artifact@v4
         with:
