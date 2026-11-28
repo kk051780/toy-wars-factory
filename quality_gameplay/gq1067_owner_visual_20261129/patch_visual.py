@@ -149,13 +149,13 @@ prompt.RequiresLineOfSight=false;prompt.Parent=counter
 -- Fourteen existing cosmetic previews, all with faces, hands, boots, and a
 -- recognizable role prop. The owned purchase GUI remains the sole UI owner.
 local roles={
- {"WARRIOR","武神",Color3.fromRGB(199,77,58),"SWORD","• ᴗ •"},
+ {"WARRIOR","戦士",Color3.fromRGB(199,77,58),"SWORD","• ᴗ •"},
  {"MAGE","魔法使い",Color3.fromRGB(81,143,211),"STAFF","• ◡ •"},
- {"NINJA","暗殺者",Color3.fromRGB(107,88,155),"DAGGER","> ◡ <"},
- {"TRAPPER","超能力者",Color3.fromRGB(142,79,190),"ORB","• o •"},
- {"BUILDER","科学者",Color3.fromRGB(70,161,157),"HAMMER","• ᴗ •"},
+ {"NINJA","忍者",Color3.fromRGB(107,88,155),"DAGGER","> ◡ <"},
+ {"TRAPPER","罠師",Color3.fromRGB(142,79,190),"ORB","• o •"},
+ {"BUILDER","建築士",Color3.fromRGB(70,161,157),"HAMMER","• ᴗ •"},
  {"BEAST","魔獣使い",Color3.fromRGB(200,139,76),"HORN","• ᴥ •"},
- {"ZOMBIE","呪術師",Color3.fromRGB(121,90,145),"BOOK","• ◡ •"},
+ {"ZOMBIE","ゾンビ",Color3.fromRGB(121,90,145),"BOOK","• ◡ •"},
 }
 local shelfA=piece(world,"GuardiansFirstShelf",Vector3.new(0,.20,-2.8),Vector3.new(27.2,.4,4),timber,false,Enum.Material.Wood)
 local shelfB=piece(world,"GuardiansSecondShelf",Vector3.new(0,.20,4.4),Vector3.new(27.2,.4,4),timber,false,Enum.Material.Wood)
@@ -168,6 +168,7 @@ for i,role in ipairs(roles) do
   local x=(i-4)*3.75
   local z=if variant==1 then -2.8 else 4.4
   local accent=role[3]::Color3
+  if variant==2 then accent=accent:Lerp(Color3.fromRGB(230,217,190),.28) end
   local offset=Vector3.new(x,0,z)
   local function body(name:string,off:Vector3,size:Vector3,col:Color3,material:Enum.Material?):Part
    return piece(model,name,offset+off,size,col,false,material)
@@ -190,6 +191,10 @@ for i,role in ipairs(roles) do
   expression.TextScaled=true;expression.Text=role[5];expression.Parent=eyes
   local hat=body("GuildHelmet",Vector3.new(0,4.4,0),Vector3.new(1.6,.42,1.35),accent,Enum.Material.Metal)
   if i==2 or i==7 then hat.Shape=Enum.PartType.Cylinder end
+  if variant==2 then
+   body("EliteGuildPlume",Vector3.new(0,4.88,.10),Vector3.new(.35,.62,.65),brass,Enum.Material.Metal)
+   body("EliteArmBand",Vector3.new(-1.03,2.80,0),Vector3.new(.57,.23,.65),brass,Enum.Material.Metal)
+  end
   local gear=role[4]
   if gear=="SWORD" or gear=="DAGGER" then
    body("SignatureBlade",Vector3.new(1.15,2.58,-.38),Vector3.new(.26,if gear=="SWORD" then 2.3 else 1.25,.42),cream,Enum.Material.Metal)

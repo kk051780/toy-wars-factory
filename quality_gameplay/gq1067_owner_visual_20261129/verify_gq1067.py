@@ -35,7 +35,7 @@ class TestGQ1067(unittest.TestCase):
    'EGGRUMBLE_ShopPreviewOnly', 'EGGRUMBLE_NoPurchaseAuthority',
    'WARRIOR','MAGE','NINJA','TRAPPER','BUILDER','BEAST','ZOMBIE',
    'SignatureBlade','ManaCrystal','PsychicSphere','HammerHead','Spellbook',
-   'SurfaceGui','GuildRoofWest','GuildRoofEast']:
+   'SurfaceGui','GuildRoofWest','GuildRoofEast','EliteGuildPlume','EliteArmBand','罠師','建築士','ゾンビ']:
    self.assertIn(marker,s)
   for s_bad in ['Enum.Material.Leather','Enum.Material.Bone','MarketplaceService','PromptProductPurchase','ProcessReceipt']:
    self.assertNotIn(s_bad,s)

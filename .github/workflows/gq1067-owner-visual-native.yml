@@ -151,7 +151,7 @@ jobs:
           assert lock['source_count']==69 and len(lock['changed_sources'])==3
           assert lock['other_66_byte_identical']
           assert lock['final_place']['sha256']==hashlib.sha256(place).hexdigest()
-          assert lock['final_place']['bytes']==1604053
+          assert lock['final_place']['bytes']==1604351
           assert (root/'OFF69_GQ1067_VISUAL_ROLLBACK.zip').is_file()
           assert (root/'GQ1067_FINAL_DELIVERY_MANIFEST.json').is_file()
           old=Path('/tmp/gq1067-production-delivery/EGGRUMBLE_REAL69_PRIVATE.rbxlx').read_bytes()

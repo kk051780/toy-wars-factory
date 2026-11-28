@@ -11,8 +11,10 @@ root=Path(__file__).resolve().parent
 zipfile=root.parent/'EGGRUMBLE_REAL69_RC_20261128.zip'
 selected=['EGGRUMBLE_SwarmCombat.luau','GQ805_LobbyGuildShop.server.luau','EGGRUMBLE_LobbyCastleModesPreview.server.luau']
 source_root='sources/ServerScriptService/'
+assert hashlib.sha256(zipfile.read_bytes()).hexdigest()=='d5c8bafa52eaf68f3cf22cd687268c9ce462b4d88d2ca07d0cf2369ffd967710','SOURCE_ARTIFACT_UNPINNED'
 with ZipFile(zipfile) as oldzip:
     old_place=oldzip.read('EGGRUMBLE_REAL69_PRIVATE.rbxlx')
+    assert hashlib.sha256(old_place).hexdigest()=='b683831faaef4eff3b93d147abd8af21d5d98da84c62560d8dc6394d8ddd6bd8'
     patched=old_place
     change={}
     for basename in selected:
