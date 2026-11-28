@@ -1803,11 +1803,27 @@ jobs:
           original=Path('artifacts/real69_union22/delivery/EGGRUMBLE_REAL69_PRIVATE.rbxlx').read_bytes()
           assert hashlib.sha256(original).hexdigest()=='b683831faaef4eff3b93d147abd8af21d5d98da84c62560d8dc6394d8ddd6bd8'
           assert len(list(d.glob('*.rbxlx')))==1
+          # The historical producer regression pins EXACTLY this upload path.
+          # Atomically exchange two already-validated sibling directories so
+          # consumers receive the patched Place at the canonical artifact path.
+          import ctypes
+          live=Path('artifacts/real69_union22/delivery')
+          stage=Path('artifacts/real69_union22_gq1067/delivery')
+          assert live.is_dir() and stage.is_dir()
+          libc=ctypes.CDLL(None,use_errno=True)
+          libc.renameat2.argtypes=[ctypes.c_int,ctypes.c_char_p,ctypes.c_int,ctypes.c_char_p,ctypes.c_uint]
+          libc.renameat2.restype=ctypes.c_int
+          rc=libc.renameat2(-100,bytes(live),-100,bytes(stage),2)
+          if rc!=0:
+            err=ctypes.get_errno()
+            raise OSError(err,os.strerror(err),'atomic REAL69 delivery exchange')
+          assert hashlib.sha256((live/'EGGRUMBLE_REAL69_PRIVATE.rbxlx').read_bytes()).hexdigest()==lock['final_place']['sha256']
+          assert hashlib.sha256((stage/'EGGRUMBLE_REAL69_PRIVATE.rbxlx').read_bytes()).hexdigest()=='b683831faaef4eff3b93d147abd8af21d5d98da84c62560d8dc6394d8ddd6bd8'
           print('GQ1067_OWNER_P0_FINAL_DELIVERY_69_REAL_SOURCE_GENUINE_STUDIO_PLACE_PASS')
           PY
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ github.ref == 'refs/heads/rc/p0d-s1-kids-rc01' && 'P0D-EGGRUMBLE-V3-REAL69-CANONICAL-PRIVATE-STUDIO' || 'GQ8-REAL69-RC85-FIRST90-PRIVATE-NOT-OFFICIAL' }}
-          path: artifacts/real69_union22_gq1067/delivery/
+          path: artifacts/real69_union22/delivery/
           retention-days: 30
           if-no-files-found: error
