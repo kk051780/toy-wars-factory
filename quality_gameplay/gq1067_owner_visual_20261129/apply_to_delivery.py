@@ -16,7 +16,7 @@ BASE_SOURCE_SHA = {
   "ServerScriptService/GQ805_LobbyGuildShop.server.luau":"139fb22fd8051635dc2f5a892777983c37dbe16cf741eb82cd213a829993ba6d",
   "ServerScriptService/EGGRUMBLE_LobbyCastleModesPreview.server.luau":"ababdeef65716d1030fb4604e7be8764533a690c09ae4dc327afda3788954c92",
 }
-FINAL_PLACE_SHA = "b7fd17e4aef0a8ff1eb226e9892ae0edfa55c353ac61ead14011d21c5c34ffdc"
+FINAL_PLACE_SHA = "a5c976845d07efc23359e8211c9591d1259a015630d156f00087ac30620126e1"
 EXPECTED_NEW_SOURCE_SHA = {
   "ServerScriptService/EGGRUMBLE_SwarmCombat.luau":"32529846ffd947f1440e3784587a30aba69733345ae7bfcad6b6a28dc60bbbd2",
   "ServerScriptService/GQ805_LobbyGuildShop.server.luau":"1a3118a356dfbc8ba3583da9cc341f8f21683c2b5a1964ced30e23456cba2bcd",
