@@ -122,6 +122,39 @@ jobs:
             assert marker in raw,marker
           print('GQ1067_ROJO_CANDIDATE_PRIVATE_SOURCE_PASS',len(raw))
           PY
+      - name: Full production delivery overlay dry-run with actual inverse and full69 lock
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf "$SCRIPT/sources"
+          mkdir -p /tmp/gq1067-production-delivery
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          with ZipFile('/tmp/gq1067-exact.zip') as z:
+            z.extractall('/tmp/gq1067-production-delivery')
+          assert (Path('/tmp/gq1067-production-delivery')/'REAL69_LEGACY_INTAKE_RECEIPT.json').is_file()
+          PY
+          python3 -B "$SCRIPT/apply_to_delivery.py" \
+            --delivery /tmp/gq1067-production-delivery \
+            --patch "$SCRIPT/patch_visual.py" \
+            --luau /tmp/gq1067-luau/luau-compile \
+            --rojo /tmp/gq1067-rojo \
+            --head "$FORMAL_HEAD"
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          root=Path('/tmp/gq1067-production-delivery')
+          lock=json.loads((root/'GQ1067_FINAL_SOURCE_LOCK.json').read_text())
+          place=(root/'EGGRUMBLE_REAL69_PRIVATE.rbxlx').read_bytes()
+          assert lock['source_count']==69 and len(lock['changed_sources'])==3
+          assert lock['other_66_byte_identical']
+          assert lock['final_place']['sha256']==hashlib.sha256(place).hexdigest()
+          assert lock['final_place']['bytes']==1604053
+          assert (root/'OFF69_GQ1067_VISUAL_ROLLBACK.zip').is_file()
+          print('GQ1067_FULL_PRODUCTION_ADMISSION_SIMULATION_AND_ROLLBACK_PASS')
+          PY
+          cp /tmp/gq1067-production-delivery/GQ1067_FINAL_SOURCE_LOCK.json quality_gameplay/GQ1067_FINAL_SOURCE_LOCK_TEST_EVIDENCE.json
       - name: Upload real candidate ZIP and playable private Studio Place
         uses: actions/upload-artifact@v4
         with:
@@ -129,6 +162,7 @@ jobs:
           path: |
             quality_gameplay/EGGRUMBLE_GQ1067_VISUAL_RC69_CANDIDATE.rbxlx
             quality_gameplay/EGGRUMBLE_GQ1067_CANDIDATE_EVIDENCE.json
+            quality_gameplay/GQ1067_FINAL_SOURCE_LOCK_TEST_EVIDENCE.json
             quality_gameplay/EGGRUMBLE_GQ1067_VISUAL_CANDIDATE_SOURCE_AND_PLACE.zip
           retention-days: 14
           if-no-files-found: error
