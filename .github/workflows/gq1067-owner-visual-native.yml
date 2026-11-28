@@ -137,6 +137,7 @@ jobs:
           PY
           python3 -B "$SCRIPT/apply_to_delivery.py" \
             --delivery /tmp/gq1067-production-delivery \
+            --output /tmp/gq1067-production-final \
             --patch "$SCRIPT/patch_visual.py" \
             --luau /tmp/gq1067-luau/luau-compile \
             --rojo /tmp/gq1067-rojo \
@@ -144,7 +145,7 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import json,hashlib
-          root=Path('/tmp/gq1067-production-delivery')
+          root=Path('/tmp/gq1067-production-final')
           lock=json.loads((root/'GQ1067_FINAL_SOURCE_LOCK.json').read_text())
           place=(root/'EGGRUMBLE_REAL69_PRIVATE.rbxlx').read_bytes()
           assert lock['source_count']==69 and len(lock['changed_sources'])==3
@@ -152,6 +153,9 @@ jobs:
           assert lock['final_place']['sha256']==hashlib.sha256(place).hexdigest()
           assert lock['final_place']['bytes']==1604053
           assert (root/'OFF69_GQ1067_VISUAL_ROLLBACK.zip').is_file()
+          assert (root/'GQ1067_FINAL_DELIVERY_MANIFEST.json').is_file()
+          old=Path('/tmp/gq1067-production-delivery/EGGRUMBLE_REAL69_PRIVATE.rbxlx').read_bytes()
+          assert hashlib.sha256(old).hexdigest()=='b683831faaef4eff3b93d147abd8af21d5d98da84c62560d8dc6394d8ddd6bd8'
           print('GQ1067_FULL_PRODUCTION_ADMISSION_SIMULATION_AND_ROLLBACK_PASS')
           PY
           cp /tmp/gq1067-production-delivery/GQ1067_FINAL_SOURCE_LOCK.json quality_gameplay/GQ1067_FINAL_SOURCE_LOCK_TEST_EVIDENCE.json
