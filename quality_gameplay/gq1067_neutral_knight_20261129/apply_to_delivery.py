@@ -153,12 +153,16 @@ def apply(parent,out,head,luau,rojo):
         final_before=snapshot(root,exclude=(MANIFEST,FINAL_MANIFEST))
         require(all(final_before[n]==before[n] for n in prior_paths-{MANIFEST,RECEIPT,SOURCE,PLACE}),"OTHER_PARENT_FILES_CHANGED")
         require(all(final_before[n]==before[n] for n in files if n!=SOURCE),"OTHER_68_CHANGED")
-        write_json(root/MANIFEST,{**parent_manifest,"files":final_before})
+        # No cyclic manifest hashes: the supplemental manifest excludes both
+        # manifests; the canonical manifest includes the supplemental manifest.
         write_json(root/FINAL_MANIFEST,{"schema":"NEUTRAL_KNIGHT_DELIVERY_V1","head":head,"current_place":PLACE,
-           "files":snapshot(root,exclude=(FINAL_MANIFEST,)),"prior_manifest":PARENT_EVIDENCE+"/"+MANIFEST,
-           "prior_profile_lock_scope":"BASELINE_ONLY","final_source_lock":FINAL_LOCK,
-           "manifest_self_excluded":True})
-        require((root/PLACE).read_bytes()==raw and read_json(root/FINAL_MANIFEST)["files"]==snapshot(root,exclude=(FINAL_MANIFEST,)),"FINAL_READBACK")
+           "files":final_before,"excluded_manifests":[MANIFEST,FINAL_MANIFEST],
+           "prior_manifest":PARENT_EVIDENCE+"/"+MANIFEST,
+           "prior_profile_lock_scope":"BASELINE_ONLY","final_source_lock":FINAL_LOCK})
+        write_json(root/MANIFEST,{**parent_manifest,"files":snapshot(root,exclude=(MANIFEST,))})
+        require((root/PLACE).read_bytes()==raw
+                and read_json(root/FINAL_MANIFEST)["files"]==snapshot(root,exclude=(MANIFEST,FINAL_MANIFEST))
+                and read_json(root/MANIFEST)["files"]==snapshot(root,exclude=(MANIFEST,)),"FINAL_READBACK")
         os.rename(root,out)
     print("NEUTRAL_KNIGHT_FINAL69_NATIVE_ROJO_ROLLBACK_PASS",head,len(raw),sha(raw))
 
