@@ -230,17 +230,28 @@ local function build(model:Model,origin:Vector3,theme:Color3, isTour:boolean)
  -- Open lightwell between side galleries; stairs inside the right side are functional.
  for _,side in ipairs({-1,1}) do
   a("SecondFloorSideGallery",Vector3.new(side*10.35,7.30,0),Vector3.new(7.3,.54,24),PALETTE.wood,M.WoodPlanks,true)
-  a("GalleryBalustrade",Vector3.new(side*6.65,8.6,0),Vector3.new(.3,2.1,20),PALETTE.brass,M.Metal,true)
+  if side<0 then
+   a("GalleryBalustrade",Vector3.new(side*6.65,8.6,0),Vector3.new(.3,2.1,20),PALETTE.brass,M.Metal,true)
+  else
+   -- Gap at the far end of the right rail is the true upstairs stair exit.
+   a("GalleryBalustradeFront",Vector3.new(6.65,8.6,-4.7),Vector3.new(.3,2.1,10.6),PALETTE.brass,M.Metal,true)
+   a("GalleryBalustradeMid",Vector3.new(6.65,8.6,3.1),Vector3.new(.3,2.1,4.3),PALETTE.brass,M.Metal,true)
+  end
  end
- a("SecondFloorBackBridge",Vector3.new(0,7.30,10),Vector3.new(24,.54,5.1),PALETTE.wood,M.WoodPlanks,true)
+ -- Split the rear bridge to leave a real stairwell (no hidden ceiling above
+ -- the upper treads). The FRONT bridge remains the cross-gallery connector.
+ a("SecondFloorBackBridgeWest",Vector3.new(-6.5,7.30,10),Vector3.new(11.5,.54,5.1),PALETTE.wood,M.WoodPlanks,true)
+ a("SecondFloorBackBridgeEast",Vector3.new(9.5,7.30,10),Vector3.new(5.0,.54,5.1),PALETTE.wood,M.WoodPlanks,true)
  a("SecondFloorFrontBridge",Vector3.new(0,7.30,-10),Vector3.new(24,.54,4.1),PALETTE.wood,M.WoodPlanks,true)
- -- Eleven low risers are walkable by a stock Roblox avatar, not a fake diagonal slab.
+ -- The staircase runs up the uncovered CENTRAL lightwell, not underneath a
+ -- solid gallery. Last riser meets the second-floor landing at the right side.
  for step=1,11 do
   local y=.15+(step-.5)*.64
   local z=-10.6+(step-.5)*1.82
-  a("FunctionalGrandStair_"..step,Vector3.new(10.2,y,z),Vector3.new(4.1,.44,1.85),PALETTE.chalk,M.Limestone,true)
-  a("StairTreadBrassNose",Vector3.new(10.2,y+.25,z-.76),Vector3.new(4.2,.09,.16),PALETTE.brass,M.Metal,false)
+  a("FunctionalGrandStair_"..step,Vector3.new(4.65,y,z),Vector3.new(3.65,.44,1.85),PALETTE.chalk,M.Limestone,true)
+  a("StairTreadBrassNose",Vector3.new(4.65,y+.25,z-.76),Vector3.new(3.75,.09,.16),PALETTE.brass,M.Metal,false)
  end
+ a("RealSecondFloorLanding",Vector3.new(6.75,7.30,9.95),Vector3.new(4.35,.54,3.4),PALETTE.chalk,M.Limestone,true)
  -- Upstairs has purpose-built rooms: archives, strategy table, treasury and windows.
  for i=1,4 do
   a("RoyalLibraryShelf",Vector3.new(-12.6,9.4,-10+i*4.2),Vector3.new(.95,3.1,2.5),PALETTE.walnut,M.WoodPlanks,true)
