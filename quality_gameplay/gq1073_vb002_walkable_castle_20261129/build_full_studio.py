@@ -60,9 +60,13 @@ def change_source(buf,name,new,old_expected_sha=None):
 def main():
     token=os.environ.get("GH_TOKEN")
     require(bool(token),"missing GH_TOKEN")
-    zipdata=get("https://api.github.com/repos/"+OWNER+"/actions/artifacts/"+str(ARTIFACT)+"/zip",token)
-    with ZipFile(BytesIO(zipdata)) as z:
-        b=z.read("EGGRUMBLE_GQ1067_VISUAL_RC69_CANDIDATE.rbxlx")
+    # GitHub CLI follows the artifact service's signed redirect without
+    # leaking the API bearer header to the Azure Blob download endpoint.
+    with TemporaryDirectory() as dl:
+        subprocess.run(["gh","run","download","46202748303","--repo",OWNER,
+                        "--name","GQ1067-OWNER-PRIVATE-REAL69-VISUAL-CANDIDATE-NOT-FORMAL-RC",
+                        "--dir",dl],check=True)
+        b=(Path(dl)/"EGGRUMBLE_GQ1067_VISUAL_RC69_CANDIDATE.rbxlx").read_bytes()
     require(digest(b)==PINNED_GQ_SHA,"baseline GQ1067 artifact sha drift")
     original=scripts(b)
     require(len(original)==69,"expected original 69")
