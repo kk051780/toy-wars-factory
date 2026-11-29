@@ -20,7 +20,7 @@ def digest(b): return sha256(b).hexdigest()
 def require(ok,reason):
     if not ok: raise RuntimeError("VB002 BUILD FAIL: "+reason)
 def get(url,token=None):
-    headers={"User-Agent":"EGGRUMBLE-STUDIO-PACKAGE","Accept":"application/octet-stream"}
+    headers={"User-Agent":"EGGRUMBLE-STUDIO-PACKAGE","Accept":"application/vnd.github+json"}
     if token: headers["Authorization"]="Bearer "+token
     return urlopen(Request(url,headers=headers),timeout=120).read()
 def raw(branch,path):
