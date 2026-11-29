@@ -1,0 +1,29 @@
+name: VB002 real Studio castle place build
+on:
+  push:
+    branches: [art/vb002-walkable-castle-20261129]
+    paths:
+      - 'quality_gameplay/gq1073_vb002_walkable_castle_20261129/**'
+      - '.github/workflows/vb002-studio-place.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  studio-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package official source selections and walkable castle
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 quality_gameplay/gq1073_vb002_walkable_castle_20261129/build_full_studio.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EGGRUMBLE-VB002-FULL-CASTLE-PRIVATE-STUDIO
+          path: |
+            ${{ runner.temp }}/EGGRUMBLE_VB002_FULL_CASTLE_STUDIO.rbxlx
+            ${{ runner.temp }}/EGGRUMBLE_VB002_FULL_CASTLE_STUDIO.json
+          if-no-files-found: error
+          retention-days: 14
