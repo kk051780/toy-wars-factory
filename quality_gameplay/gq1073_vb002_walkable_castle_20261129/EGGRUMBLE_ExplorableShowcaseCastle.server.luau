@@ -76,7 +76,9 @@ local function build(model:Model,origin:Vector3,theme:Color3, isTour:boolean)
  -- but its oversized dummy turret caps must not intersect this actual walkable shell.
  for _,child in ipairs(model:GetDescendants()) do
   if child:IsA("BasePart") and (child.Name:match("^VB001_TowerRoof_")
-   or child.Name:match("^VB001_TowerLantern_") or child.Name:match("^VB001_TowerCornice_")) then
+   or child.Name:match("^VB001_TowerLantern_") or child.Name:match("^VB001_TowerCornice_")
+   or child.Name=="VB001_HighKeep" or child.Name:match("^VB001_KeepRoof_")
+   or child.Name=="VB001_KeepFinial") then
    child.Transparency=1;child.CanCollide=false;child.CanQuery=false
   end
  end
