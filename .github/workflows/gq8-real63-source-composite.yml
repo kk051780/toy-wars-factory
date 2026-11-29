@@ -30,6 +30,7 @@ on:
       - 'quality_gameplay/gq470_art_pr_provenance_20261121/**'
       - 'quality_gameplay/gq470_union22_real69_20261122/**'
       - 'quality_gameplay/gq1067_owner_visual_20261129/**'
+      - 'quality_gameplay/gq1071_approved_castle_20261129/**'
       - 'tests/test_gq470_union22_real69_20261122.py'
       - 'tests/test_gq470_real69_event_provenance_20261121.py'
       - '.github/workflows/gq8-real63-source-composite.yml'
@@ -72,6 +73,7 @@ on:
       - 'quality_gameplay/gq470_art_pr_provenance_20261121/**'
       - 'quality_gameplay/gq470_union22_real69_20261122/**'
       - 'quality_gameplay/gq1067_owner_visual_20261129/**'
+      - 'quality_gameplay/gq1071_approved_castle_20261129/**'
       - 'tests/test_gq470_union22_real69_20261122.py'
       - 'tests/test_gq470_real69_event_provenance_20261121.py'
       - '.github/workflows/gq8-real63-source-composite.yml'
@@ -1820,6 +1822,42 @@ jobs:
           assert hashlib.sha256((live/'EGGRUMBLE_REAL69_PRIVATE.rbxlx').read_bytes()).hexdigest()==lock['final_place']['sha256']
           assert hashlib.sha256((stage/'EGGRUMBLE_REAL69_PRIVATE.rbxlx').read_bytes()).hexdigest()=='b683831faaef4eff3b93d147abd8af21d5d98da84c62560d8dc6394d8ddd6bd8'
           print('GQ1067_OWNER_P0_FINAL_DELIVERY_69_REAL_SOURCE_GENUINE_STUDIO_PLACE_PASS')
+          PY
+      - name: "OWNER GQ1071 approved castle key mode on actual REAL69 delivery"
+        shell: bash
+        run: |
+          set -euo pipefail
+          cmake --build /tmp/gq863-luau --target Luau.Repl.CLI --parallel 4
+          python3 -B quality_gameplay/gq1071_approved_castle_20261129/apply_to_delivery.py \
+            --delivery artifacts/real69_union22/delivery \
+            --output artifacts/real69_union22_gq1071/delivery \
+            --head "$GITHUB_SHA" \
+            --luau /tmp/gq863-luau/luau-compile \
+            --interpreter /tmp/gq863-luau/luau \
+            --rojo /tmp/gq863-rojo
+          python3 - <<'PY'
+          import hashlib,json,os,ctypes
+          from pathlib import Path
+          live=Path('artifacts/real69_union22/delivery')
+          stage=Path('artifacts/real69_union22_gq1071/delivery')
+          lock=json.loads((stage/'GQ1071_FINAL_SOURCE_LOCK.json').read_text())
+          rec=json.loads((stage/'REAL69_LEGACY_INTAKE_RECEIPT.json').read_text())
+          assert lock['head']==os.environ['GITHUB_SHA']
+          assert lock['source_count']==69 and len(lock['changed_sources'])==9
+          assert lock['other_60_byte_identical'] and lock['native_compile']==69
+          assert lock['native_rules_test']=='PASS' and lock['rojo']=='PASS'
+          assert lock['final_place']['sha256']==rec['private_place_sha256']
+          assert len(rec['source_hashes'])==69 and len(list(stage.glob('*.rbxlx')))==1
+          assert (stage/'OFF69_GQ1071_APPROVED_CASTLE_ROLLBACK.zip').is_file()
+          assert (stage/'GQ1071_FINAL_DELIVERY_MANIFEST.json').is_file()
+          libc=ctypes.CDLL(None,use_errno=True)
+          libc.renameat2.argtypes=[ctypes.c_int,ctypes.c_char_p,ctypes.c_int,ctypes.c_char_p,ctypes.c_uint]
+          libc.renameat2.restype=ctypes.c_int
+          if libc.renameat2(-100,bytes(live),-100,bytes(stage),2)!=0:
+              err=ctypes.get_errno();raise OSError(err,os.strerror(err),'atomic GQ1071 exchange')
+          assert hashlib.sha256((live/'EGGRUMBLE_REAL69_PRIVATE.rbxlx').read_bytes()).hexdigest()==lock['final_place']['sha256']
+          assert hashlib.sha256((stage/'EGGRUMBLE_REAL69_PRIVATE.rbxlx').read_bytes()).hexdigest()==lock['base_place']['sha256']
+          print('GQ1071_APPROVED_CASTLE_KEY_REAL69_FINAL_DELIVERY_PASS')
           PY
       - uses: actions/upload-artifact@v4
         with:
