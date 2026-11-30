@@ -4,6 +4,7 @@ The checkout under test is the exact PR78 checker, with a narrow head-mode
 fix. These are local process/Git tests, not authenticated Actions evidence.
 """
 import hashlib
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -30,8 +31,11 @@ class HeadModeCliTests(unittest.TestCase):
         self.git("config", "core.filemode", "true")
         self.write(MODULE, "VALUE = 1\n")
         (self.root / MODULE).chmod(0o644)
-        self.write("config/autonomous_repair.json",
-                   (ROOT / "config/autonomous_repair.json").read_text())
+        # Historical CLI replay uses a private temporary test repository.
+        policy = json.loads((ROOT / "config/autonomous_repair.json").read_text())
+        self.assertFalse(policy["system_review"]["enabled"])
+        policy["system_review"]["enabled"] = True
+        self.write("config/autonomous_repair.json", json.dumps(policy))
         self.git("add", "-A")
         self.git("commit", "-qm", "trusted regular module")
         self.base = self.git("rev-parse", "HEAD")

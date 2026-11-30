@@ -14,6 +14,9 @@ RUN = "23e9ebe9-179c-8326-8fdd-ac241ec4ef53"
 class SystemReviewScopeTests(unittest.TestCase):
     def setUp(self):
         self.policy = json.loads((ROOT / "config/autonomous_repair.json").read_text())
+        # Exercise prior META behavior only on an in-memory fixture.
+        self.assertFalse(self.policy["system_review"]["enabled"])
+        self.policy["system_review"]["enabled"] = True
 
     def test_small_tool_fix_with_new_regression_is_allowed(self):
         self.assertEqual(violations([("M", "tools/repair_queue.py"), ("A", "tests/test_system_queue_regression.py")], self.policy), [])
