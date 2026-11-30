@@ -1,18 +1,5 @@
-name: TOY WARS living chat handoff
+name: Legacy TOY WARS manual chat handoff (not EGGRUMBLE V5)
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'src/**'
-      - 'tests/**'
-      - 'tools/**'
-      - 'PROJECT_STATE.json'
-      - 'config/**'
-      - 'docs/**'
-      - 'AGENTS.md'
-      - 'history/**'
-  schedule:
-    - cron: '13,33,53 * * * *'
   workflow_dispatch:
 permissions:
   contents: write

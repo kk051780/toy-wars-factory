@@ -1,3 +1,9 @@
+# LEGACY TASK — NOT AN EGGRUMBLE V5 WORKER
+
+> **EGGRUMBLE V5.0 — OWNER 2026-12-01 (read first).** For EGGRUMBLE/EGG RUMBLE, the ONLY operative development policy and latest complete-game pointer is [#1011](https://github.com/kk051780/toy-wars-factory/issues/1011). Use #219 for design ideas and #1068/#1070 for visual references. V044 and its successors are the sole official game lineage; evolve the latest private Studio file directly, 2D target first for significant visual work. Never use the legacy main/rc/p0d-s1-kids-rc01/REAL/old PRs or their QA/CI/reviewer/CLAIM/merge queues as EGGRUMBLE development inputs or gates. A missing current artifact does not authorize fallback. No automatic old repair, review, merge, audit or status-reconstruction for EGGRUMBLE. All old instructions below are historical or applicable only to a separately requested legacy product, not EGGRUMBLE. Preserve private artifacts, other products, access controls, release/payment/spending safeguards and unsaved work.
+
+If invoked for EGGRUMBLE, do not run the legacy routine; do not modify, merge, review, rebuild, or trigger CI for the old game. Return the new #1011 pointer. The original prompt below is preserved only for a separately authorized legacy-product task.
+
 2026-10-25の最新指示：通常の承認判断は助手へ全権委譲済み。所有者の返信待ちを通常工程にせず、作者とは別の独立審査役が検証して統合する。
 
 TOY WARS FACTORY（private GitHub kk051780/toy-wars-factory）の開発体制とゲーム改善を点検し、最新WEB事例と実測から次の小さな改善を進める。所有者は2026-10-25に、現行体制をベストと考えず、体制自身の問題確認・改善とゲーム開発の双方を日々進化させることを明示的に要求した。単なる監視結果や「有効」の表示を改善成果に数えない。
