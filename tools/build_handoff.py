@@ -38,6 +38,7 @@ def main():
     verified=state.get("verification",{})
     character_summary=[{"name":u["name_ja"],"id":u["id"],"role":u["role"],"shape":u["shape"],"status":u["status"]} for u in chars]
     record={
+      "eggrumble_v5":state.get("eggrumble_v5",{}),
       "schema":2,"canonical_repo":repo,"source_revision":code_sha,
       "source_metrics":{"files":files,"lines":lines,"bytes":size},
       "delta_from_initial_baseline":delta,"characters":character_summary,
@@ -56,7 +57,9 @@ def main():
     }
     (OUT/"LATEST_STATE.json").write_text(json.dumps(record,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     fields=[
-      "# TOY WARS FACTORY — 新チャット用・継続引き継ぎ",
+      "> **EGGRUMBLE V5.0 — OWNER 2026-12-01 (read first).** For EGGRUMBLE/EGG RUMBLE, the ONLY operative development policy and latest complete-game pointer is [#1011](https://github.com/kk051780/toy-wars-factory/issues/1011). Use #219 for design ideas and #1068/#1070 for visual references. V044 and its successors are the sole official game lineage; evolve the latest private Studio file directly, 2D target first for significant visual work. Never use the legacy main/rc/p0d-s1-kids-rc01/REAL/old PRs or their QA/CI/reviewer/CLAIM/merge queues as EGGRUMBLE development inputs or gates. A missing current artifact does not authorize fallback. No automatic old repair, review, merge, audit or status-reconstruction for EGGRUMBLE. All old instructions below are historical or applicable only to a separately requested legacy product, not EGGRUMBLE. Preserve private artifacts, other products, access controls, release/payment/spending safeguards and unsaved work.",
+      "",
+      "# TOY WARS FACTORY — 旧製品用・継続引き継ぎ (NOT EGGRUMBLE V5)",
       "",
       "このファイルはGitHubの最新設計・実装状態から自動再生成する。過去チャットの添付や要約よりGitHubを優先。",
       "",
