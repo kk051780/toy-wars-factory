@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "enabled": true,
+  "enabled": false,
   "backend": "CHATGPT_CONNECTED_GITHUB_TASK",
   "task_id": "6adbf0d6a7d881918ce181dff2468867",
   "cadence_hours": 1,
@@ -11,7 +11,7 @@
   "owner_authorized_on": "2026-10-25",
   "routine_edit_approval_required": false,
   "external_provider_inference_authorized": false,
-  "automatic_merge_authorized": true,
+  "automatic_merge_authorized": false,
   "roblox_publish_authorized": false,
   "source_paths": [
     "src/ToyWarsBalance.lua",
@@ -114,7 +114,7 @@
     "owner_reply_text_enabled": false
   },
   "system_review": {
-    "enabled": true,
+    "enabled": false,
     "task_id": "6add445e4138819197d9cf2b1a02534d",
     "backend": "CHATGPT_CONNECTED_GITHUB_TASK",
     "cadence_hours": 24,
@@ -170,7 +170,7 @@
     "current_release_readiness": "HOLD_ENGINE_UNVERIFIED"
   },
   "integration": {
-    "enabled": true,
+    "enabled": false,
     "task_id": "6add6aaceb4c8191b1666fe15f97cd88",
     "cadence_hours": 1,
     "timezone": "Asia/Tokyo",
@@ -192,5 +192,9 @@
     "repair_requests": "ops/WORK_REQUESTS.json",
     "roblox_publish_authorized": false
   },
-  "worker_may_merge": false
+  "worker_may_merge": false,
+  "retired_on": "2026-12-01",
+  "operational_status": "RETIRED_OWNER_V5_20261201",
+  "retirement_scope": "Legacy automatic tasks disabled. Do not reactivate or use for EGGRUMBLE V5.0. Historical task IDs, evidence, constraints and code remain.",
+  "owner_v5_policy": "https://github.com/kk051780/toy-wars-factory/issues/1011"
 }

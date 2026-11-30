@@ -9,7 +9,9 @@ class EvidenceSyncTests(unittest.TestCase):
         state = json.loads((ROOT / "PROJECT_STATE.json").read_text(encoding="utf-8"))
         integration = state["independent_integration"]
         self.assertTrue(integration["runtime_verified"])
-        self.assertTrue(integration["is_enabled_confirmed"])
+        self.assertFalse(integration["is_enabled_confirmed"])
+        self.assertEqual(integration["status"], "RETIRED_OWNER_V5_20261201")
+        self.assertEqual(integration["historical_status"], "FIRST_REGULAR_REVIEW_MERGE_AND_MAIN_QA_VERIFIED")
         self.assertEqual(integration["first_full_cycle"]["pr"],45)
         self.assertEqual(integration["first_full_cycle"]["reviewer_task_id"], integration["task_id"])
         self.assertEqual(integration["first_full_cycle"]["shared_lease_epoch"],18)

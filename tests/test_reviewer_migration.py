@@ -29,7 +29,7 @@ class ReviewerMigrationTests(unittest.TestCase):
     def test_anti_self_review_and_release_hold(self):
         c = self.config
         i = c["integration"]
-        self.assertTrue(i["enabled"] and c["automatic_merge_authorized"])
+        self.assertFalse(i["enabled"] or c["automatic_merge_authorized"] or c["enabled"] or c["system_review"]["enabled"])
         self.assertTrue(i["require_independent_task_and_run"] and i["require_exact_head_ci"] and i["require_current_main_qa"])
         self.assertTrue(i["require_shared_reviewer_lease"] and i["require_post_merge_qa"])
         self.assertFalse(i["author_may_approve_own_work"] or i["author_task_may_merge"] or i["roblox_publish_authorized"])
@@ -70,11 +70,12 @@ class ReviewerMigrationTests(unittest.TestCase):
         if i["runtime_verified"]:
             # Live status is legal only after a DIFFERENT, real reviewer run
             # produced an identified game PR merge AND passing post-merge QA.
-            self.assertEqual(i["status"], "FIRST_REGULAR_REVIEW_MERGE_AND_MAIN_QA_VERIFIED")
-            self.assertIs(i["is_enabled_confirmed"], True)
+            self.assertEqual(i["historical_status"], "FIRST_REGULAR_REVIEW_MERGE_AND_MAIN_QA_VERIFIED")
+            self.assertEqual(i["status"], "RETIRED_OWNER_V5_20261201")
+            self.assertIs(i["is_enabled_confirmed"], False)
             proof = i["first_full_cycle"]
             self.assert_current_live_proof(proof, i)
-            self.assertEqual(self.state["cloud_game_repair"]["status"],
+            self.assertEqual(self.state["cloud_game_repair"]["historical_status"],
                              "ENABLED_AUTHOR_FIRST_INDEPENDENT_MERGE_AND_MAIN_QA_VERIFIED")
         else:
             self.assertEqual(i["status"], "PENDING_EXACT_REVIEWER_CUTOVER")

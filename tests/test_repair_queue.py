@@ -17,6 +17,10 @@ THIRD = "00000000-0000-0000-0000-000000000001"
 class RepairQueueTests(unittest.TestCase):
     def setUp(self):
         self.policy = json.loads((ROOT / "config/autonomous_repair.json").read_text())
+        # Replay historical queue behavior with a local fixture, not live authorization.
+        self.assertFalse(self.policy["enabled"])
+        self.policy["enabled"] = True
+        self.policy["integration"]["enabled"] = True
 
     def pr(self, number, ci="success", branch=None, state="open", repository=None):
         return {"number": number, "ci": ci, "branch": branch or self.policy["branch"],

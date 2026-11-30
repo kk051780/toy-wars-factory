@@ -20,6 +20,11 @@ NOW = "2026-10-25T01:00:00Z"
 class IntegrationTests(unittest.TestCase):
     def setUp(self):
         self.policy = json.loads((ROOT / "config/autonomous_repair.json").read_text())
+        # Legacy algorithm replay only; never enable the real retired policy.
+        self.assertFalse(self.policy["enabled"] or self.policy["integration"]["enabled"] or self.policy["automatic_merge_authorized"])
+        self.policy["enabled"] = True
+        self.policy["integration"]["enabled"] = True
+        self.policy["automatic_merge_authorized"] = True
         task = self.policy["integration"]["task_id"]
         state = initial_state();state["authorized_tasks"]["REVIEWER"] = task
         self.lease = acquire(state, "REVIEWER", REVIEW_RUN, NOW, actor_task_id=task, work_branch="main")["state"]
