@@ -27,7 +27,15 @@ def fixtures(policy=None, number=67, head=HEAD, author=AUTHOR, request_id="pr67_
     The live PR67 moved to edfe101c... during this run, so that live head must
     not select this old request. Synthetic variants below are clearly tests.
     """
-    policy = deepcopy(policy) if policy is not None else json.loads((ROOT / "config/autonomous_repair.json").read_text())
+    if policy is None:
+        policy = json.loads((ROOT / "config/autonomous_repair.json").read_text())
+        assert not policy["enabled"] and not policy["integration"]["enabled"]
+        # Explicit historical replay fixture only; no live automation changes.
+        policy["enabled"] = True
+        policy["integration"]["enabled"] = True
+        policy["automatic_merge_authorized"] = True
+    else:
+        policy = deepcopy(policy)
     repo = policy["repository"]
     branch = policy["branch_prefix"] + author
     pr = {"number": number, "branch": branch, "repository": repo, "base_repository": repo,
@@ -263,8 +271,10 @@ class ReviewRepairQueueTests(unittest.TestCase):
             path = Path(tmp) / "input.json"
             data = {"run_id": RUN, "pulls": self.pulls, "trusted_review_requests": self.requests}
             path.write_text(json.dumps(data))
+            fixture_policy = Path(tmp) / "legacy_test_policy.json"
+            fixture_policy.write_text(json.dumps(self.policy))
             cmd = [sys.executable, str(ROOT / "tools/repair_queue.py"), "--input", str(path),
-                   "--policy", str(ROOT / "config/autonomous_repair.json")]
+                   "--policy", str(fixture_policy)]
             proc = subprocess.run(cmd, capture_output=True, text=True, check=True)
             self.assertEqual(json.loads(proc.stdout)["action"], "REPAIR_REVIEW")
             del data["trusted_review_requests"]

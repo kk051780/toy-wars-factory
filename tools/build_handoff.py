@@ -45,6 +45,7 @@ def main():
       "game":state["game"],"autonomous_coding":state["autonomous_coding"],
       "verification":verified,"release_decision":state["release_decision"],
       "next":state["next"],
+      "historical_next":state.get("historical_next",[]),
       "resume_checkpoint":state.get("resume_checkpoint",{}),
       "review_queue":state.get("review_queue",[]),
       "cloud_game_repair":state.get("cloud_game_repair",{}),
@@ -58,6 +59,11 @@ def main():
     (OUT/"LATEST_STATE.json").write_text(json.dumps(record,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     fields=[
       "> **EGGRUMBLE V5.0 — OWNER 2026-12-01 (read first).** For EGGRUMBLE/EGG RUMBLE, the ONLY operative development policy and latest complete-game pointer is [#1011](https://github.com/kk051780/toy-wars-factory/issues/1011). Use #219 for design ideas and #1068/#1070 for visual references. V044 and its successors are the sole official game lineage; evolve the latest private Studio file directly, 2D target first for significant visual work. Never use the legacy main/rc/p0d-s1-kids-rc01/REAL/old PRs or their QA/CI/reviewer/CLAIM/merge queues as EGGRUMBLE development inputs or gates. A missing current artifact does not authorize fallback. No automatic old repair, review, merge, audit or status-reconstruction for EGGRUMBLE. All old instructions below are historical or applicable only to a separately requested legacy product, not EGGRUMBLE. Preserve private artifacts, other products, access controls, release/payment/spending safeguards and unsaved work.",
+      "",
+      "**現在の旧自動開発状態：退役・停止。**",
+      "",
+      "<details>",
+      "<summary>旧製品の履歴記録（実行指示ではない）</summary>",
       "",
       "# TOY WARS FACTORY — 旧製品用・継続引き継ぎ (NOT EGGRUMBLE V5)",
       "",
@@ -155,6 +161,7 @@ def main():
       "ただし別チャットへの無条件の自動コンテキスト注入はプラットフォーム上保証されない。",
       "無人作業はGitHub側の認証済みエージェント・ワークフローが実際に稼働してから可能。",
       ""]
+    fields+=["</details>",""]
     (OUT/"CHAT_HANDOFF.md").write_text("\n".join(fields),encoding="utf-8")
     print("HANDOFF_OK source="+code_sha+" files="+str(files)+" lines="+str(lines)+" bytes="+str(size)+" agent="+state["autonomous_coding"]["status"])
 

@@ -10,7 +10,12 @@
     "legacy_main_scope": "legacy product only; not EGGRUMBLE source",
     "legacy_qa_review_merge": "not EGGRUMBLE development gates",
     "fallback": "forbidden",
-    "publication": "separate explicit owner authorization; preserve access controls"
+    "publication": "separate explicit owner authorization; preserve access controls",
+    "legacy_task_status": "RETIRED_OWNER_V5_20261201",
+    "legacy_automatic_repair_enabled": false,
+    "legacy_automatic_merge_authorized": false,
+    "legacy_tasks_observed_stopped": 25,
+    "legacy_reactivation": "forbidden"
   },
   "project": "TOY WARS FACTORY",
   "version": "2.28-verified-independent-pr45-merge-and-progress-evidence",
@@ -176,13 +181,7 @@
   },
   "release_decision": "HOLD_ENGINE_UNVERIFIED",
   "next": [
-    "First independent game PR #45 has merged with post-merge QA; record A08 and G07 progress as completed, keep A09/A13 pending until end-to-end recovery and repeated-cycle proof.",
-    "Approval decisions are delegated to the assistant. Do not ask the owner to approve #35/#38/#40 again; all three are integrated with passing post-merge QA.",
-    "Keep author, daily system review and independent integration tasks enabled. Authors create small tested drafts; the separate reviewer validates current head/base, CI, shared ownership and actual diffs, then integrates one at a time and checks main.",
-    "Use docs/COMPLETION_ROADMAP.md and WORK_REQUESTS. Repair failing main/PRs first, then the smallest implementation advancing playable PvE and real-engine/mobile evidence.",
-    "Daily review checks observed failures/effectiveness against current primary-web cases, proposes tested system improvements and concrete game experiments. Do not freeze the architecture or mistake tests/research for game fixes.",
-    "Verify bootstrap and regular reviewer outcomes from service result/head/CI, not registration. Preserve objective engine/multiplayer/mobile/visual/fun and release evidence requirements.",
-    "Use the explicit additional-module/installer/regression path when needed. Preserve accepted tests, initial source provenance, incident holds and financial caps."
+    "旧自動開発は2026-12-01 OWNER V5.0により退役・停止済み。EGGRUMBLEは #1011 の最新正式RC原本を直接進化させる。旧自動修正/独立レビュー/統合/監査は再開しない。"
   ],
   "tracked_metrics": {
     "lua_source_files": 4,
@@ -345,11 +344,11 @@
       "setup_main_integration_authorized": true,
       "cloud_scheduled_game_fixes_authorized": true,
       "routine_edit_approval_required": false,
-      "recurring_ai_authorized": true,
+      "recurring_ai_authorized": false,
       "recurring_ai_scope": "Existing ChatGPT connected-GitHub task only; hourly draft PR creation and repair.",
       "new_inference_authorized": false,
       "new_inference_scope": "No new external API/key/billing activation; connected ChatGPT author/reviewer/daily tasks are authorized.",
-      "automatic_merge_authorized": true,
+      "automatic_merge_authorized": false,
       "roblox_publish_authorized": false,
       "gemini_trial": "CONSUMED_SINGLE_RUN",
       "prerequisite": "Standing assistant authority replaces per-PR owner replies. Require independent task/run review, exact-head CI, shared ownership and successful main QA. Objective quality and cost/incident controls remain.",
@@ -365,14 +364,17 @@
       "independent_review_task_authorized": true,
       "release_decision_delegated": true,
       "quality_gates_waived": false,
-      "spending_caps_waived": false
+      "spending_caps_waived": false,
+      "historical_recurring_ai_authorized": true,
+      "historical_automatic_merge_authorized": true
     },
     "limitations": [
       "Separate reviewer is registered; bootstrap and regular runtime require actual result evidence.",
       "Roblox engine/physics, multiplayer, mobile, character visuals and player experience remain unverified; release HOLD is evidence-based.",
       "Source bytes/PR/test counts are not a completion percentage; incident and cost controls remain."
     ],
-    "next_action": "Verify the separate read-only bootstrap review and deploy the quality-gated integration loop. Continue completion work without routine owner approval replies."
+    "next_action": "旧自動開発は2026-12-01 OWNER V5.0により退役・停止済み。EGGRUMBLEは #1011 の最新正式RC原本を直接進化させる。旧自動修正/独立レビュー/統合/監査は再開しない。",
+    "historical_next_action": "Verify the separate read-only bootstrap review and deploy the quality-gated integration loop. Continue completion work without routine owner approval replies."
   },
   "applied_game_changes": {
     "status": "MERGED_PR30_MAIN_QA_VERIFIED",
@@ -460,13 +462,13 @@
     "chatgpt_game_repair": "QUEUE_V2_SOURCE_CHANGING_RUN_AND_EXACT_HEAD_CI_VERIFIED"
   },
   "cloud_game_repair": {
-    "status": "ENABLED_AUTHOR_FIRST_INDEPENDENT_MERGE_AND_MAIN_QA_VERIFIED",
+    "status": "RETIRED_OWNER_V5_20261201",
     "backend": "CHATGPT_CONNECTED_GITHUB_TASK",
     "task_id": "6adbf0d6a7d881918ce181dff2468867",
     "title": "TOY WARS 自動ゲーム修正",
     "schedule_hours": 1,
     "timezone": "Asia/Tokyo",
-    "is_enabled_confirmed": true,
+    "is_enabled_confirmed": false,
     "task_update_result": "SUCCESS",
     "observed_on": "2026-10-25",
     "branch": "auto/twf-game-repair",
@@ -485,7 +487,7 @@
     },
     "protocol": "docs/AUTONOMOUS_REPAIR.md",
     "saved_prompt": "ops/CHATGPT_GAME_REPAIR_PROMPT.md",
-    "next": "Keep author, daily system review and independent integration tasks enabled. Authors create small tested drafts; the separate reviewer validates current head/base, CI, shared ownership and actual diffs, then integrates one at a time and checks main.",
+    "next": "旧自動開発は2026-12-01 OWNER V5.0により退役・停止済み。EGGRUMBLEは #1011 の最新正式RC原本を直接進化させる。旧自動修正/独立レビュー/統合/監査は再開しない。",
     "setup_pr": 34,
     "setup_merge_commit": "40c79ae0f06d472ed5a1184d5c27d9421afee3c0",
     "setup_post_merge_qa": "https://github.com/kk051780/toy-wars-factory/actions/runs/40108475671",
@@ -638,7 +640,12 @@
     "owner_reply_required": false,
     "approval_decision_owner": "ASSISTANT",
     "independent_reviewer_task": "6add6aaceb4c8191b1666fe15f97cd88",
-    "source_fix_integration_verified": true
+    "source_fix_integration_verified": true,
+    "historical_status": "ENABLED_AUTHOR_FIRST_INDEPENDENT_MERGE_AND_MAIN_QA_VERIFIED",
+    "enabled": false,
+    "retired_on": "2026-12-01",
+    "current_scope": "HISTORICAL_EVIDENCE_ONLY_NOT_A_WORK_ORDER",
+    "historical_next": "Keep author, daily system review and independent integration tasks enabled. Authors create small tested drafts; the separate reviewer validates current head/base, CI, shared ownership and actual diffs, then integrates one at a time and checks main."
   },
   "pending_game_fixes": [],
   "pending_approvals": {
@@ -649,10 +656,11 @@
     "automatic_merge_authorized": true,
     "observed_at": "2026-10-25T00:52:14.371811+00:00",
     "signature": "3a25be4d6dde4bc56602889c100f2e5c717e276a1940a8aeef726371b606bd77",
-    "approval_text": ""
+    "approval_text": "",
+    "current_scope": "HISTORICAL_ONLY_DO_NOT_PROCESS"
   },
   "execution_coordination": {
-    "status": "CONTENTION_AND_PREDEPLOY_GUARD_VERIFIED_FULL_WORKER_CLAIM_PENDING",
+    "status": "RETIRED_OWNER_V5_20261201",
     "version": 2,
     "branch": "twf-repair-coordinator",
     "state_path": "ops/REPAIR_COORDINATOR.json",
@@ -696,14 +704,16 @@
       "REVIEWER",
       "CONTROLLER",
       "DISPATCH"
-    ]
+    ],
+    "current_scope": "LEGACY_HISTORICAL_ONLY",
+    "historical_status": "CONTENTION_AND_PREDEPLOY_GUARD_VERIFIED_FULL_WORKER_CLAIM_PENDING"
   },
   "system_review": {
-    "status": "ENABLED_DAILY_WITH_INDEPENDENT_INTEGRATION",
+    "status": "RETIRED_OWNER_V5_20261201",
     "task_id": "6add445e4138819197d9cf2b1a02534d",
     "title": "TOY WARS 体制・ゲーム改善点検",
     "backend": "CHATGPT_CONNECTED_GITHUB_TASK",
-    "is_enabled_confirmed": true,
+    "is_enabled_confirmed": false,
     "cadence_hours": 24,
     "timezone": "Asia/Tokyo",
     "local_start": "09:30",
@@ -716,7 +726,11 @@
     "source": "2026-10-25 owner requested daily evolution of the system and the game using current web cases.",
     "verification_scope": "Registration/configuration verified; inspect actual service results before claiming completed daily improvements.",
     "owner_reply_required": false,
-    "independent_reviewer_task": "6add6aaceb4c8191b1666fe15f97cd88"
+    "independent_reviewer_task": "6add6aaceb4c8191b1666fe15f97cd88",
+    "historical_status": "ENABLED_DAILY_WITH_INDEPENDENT_INTEGRATION",
+    "enabled": false,
+    "retired_on": "2026-12-01",
+    "current_scope": "HISTORICAL_EVIDENCE_ONLY_NOT_A_WORK_ORDER"
   },
   "approval_authority": {
     "decision_owner": "ASSISTANT",
@@ -770,7 +784,7 @@
     }
   ],
   "independent_integration": {
-    "enabled": true,
+    "enabled": false,
     "task_id": "6add6aaceb4c8191b1666fe15f97cd88",
     "cadence_hours": 1,
     "timezone": "Asia/Tokyo",
@@ -791,8 +805,8 @@
     "latest_record": "ops/INTEGRATION_LATEST.json",
     "repair_requests": "ops/WORK_REQUESTS.json",
     "roblox_publish_authorized": false,
-    "status": "FIRST_REGULAR_REVIEW_MERGE_AND_MAIN_QA_VERIFIED",
-    "is_enabled_confirmed": true,
+    "status": "RETIRED_OWNER_V5_20261201",
+    "is_enabled_confirmed": false,
     "runtime_verified": true,
     "separation": "Different ChatGPT task/run context, not a different provider or GitHub account",
     "first_bootstrap_review": {
@@ -827,6 +841,18 @@
       "shared_lease_epoch": 18,
       "merged_at_utc": "2026-10-25T03:19:37Z",
       "runtime_scope": "FIRST_ONE_CYCLE_ONLY_NO_SUSTAINED_STABILITY_OR_ROBLOX_ENGINE"
-    }
-  }
+    },
+    "historical_status": "FIRST_REGULAR_REVIEW_MERGE_AND_MAIN_QA_VERIFIED",
+    "retired_on": "2026-12-01",
+    "current_scope": "HISTORICAL_EVIDENCE_ONLY_NOT_A_WORK_ORDER"
+  },
+  "historical_next": [
+    "First independent game PR #45 has merged with post-merge QA; record A08 and G07 progress as completed, keep A09/A13 pending until end-to-end recovery and repeated-cycle proof.",
+    "Approval decisions are delegated to the assistant. Do not ask the owner to approve #35/#38/#40 again; all three are integrated with passing post-merge QA.",
+    "Keep author, daily system review and independent integration tasks enabled. Authors create small tested drafts; the separate reviewer validates current head/base, CI, shared ownership and actual diffs, then integrates one at a time and checks main.",
+    "Use docs/COMPLETION_ROADMAP.md and WORK_REQUESTS. Repair failing main/PRs first, then the smallest implementation advancing playable PvE and real-engine/mobile evidence.",
+    "Daily review checks observed failures/effectiveness against current primary-web cases, proposes tested system improvements and concrete game experiments. Do not freeze the architecture or mistake tests/research for game fixes.",
+    "Verify bootstrap and regular reviewer outcomes from service result/head/CI, not registration. Preserve objective engine/multiplayer/mobile/visual/fun and release evidence requirements.",
+    "Use the explicit additional-module/installer/regression path when needed. Preserve accepted tests, initial source provenance, incident holds and financial caps."
+  ]
 }
