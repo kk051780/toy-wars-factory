@@ -1,3 +1,7 @@
+# RETIRED ARCHIVE — EGGRUMBLE V5.0 (OWNER 2026-12-01)
+
+This is a historical legacy RC, not a development branch. Do not build, test, merge, repair, import, or resume EGGRUMBLE from this branch; do not run the old workflows or carry over its open PRs. The only official game lineage is the private V044-series Studio complete-game files. Read [OWNER #1011](https://github.com/kk051780/toy-wars-factory/issues/1011) first, then #219 (design backlog) and #1068/#1070 (visual references) when relevant. Missing latest artifacts are not permission to fall back. Never modify existing game code on this retired branch for EGGRUMBLE. Previous snapshot: [ff1e58f0aa6c](https://github.com/kk051780/toy-wars-factory/tree/ff1e58f0aa6c70df13df7b31b92dad869bbbe6e6). Prior content is preserved below solely as historical documentation. Access, publication, spending, privacy and safety protections remain intact.
+
 # EGGRUMBLE — Codex end-to-end execution (OWNER, 2026-11-22)
 
 > **Read first:** Apply the latest operative sections of [OWNER #1011](https://github.com/kk051780/toy-wars-factory/issues/1011). Use [#220](https://github.com/kk051780/toy-wars-factory/issues/220) for the formal RC, current writer, and selected playtest Place. The [execution index](docs/EGGRUMBLE_AI_DEVELOPMENT_SYSTEM_V1.md) links to the applicable protection and release rules.
